@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- para que se vean bien las tildes y la ñ -->
+  <meta charset="UTF-8">
+  <!-- para que la web se vea bien en el móvil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Carnaval de Cádiz</title>
+  <!-- aquí enlazo el css que está en la carpeta css -->
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- cabecera de arriba, con mi nombre -->
+  <header>Examen AW — David Clavero Méndez</header>
+
+  <!-- menú de la izquierda -->
+  <nav>
+    <p class="titulo-menu">ENLACES con hover:</p>
+    <ul>
+      <li><a href="index.html">Carnaval Cádiz</a></li>
+      <li><a href="https://www.google.com" target="_blank">Google</a></li>
+      <li><a href="https://drive.google.com/drive/folders/1fMxDEdWPbE5-wS19JDxAHjodcZOeD_sJ" target="_blank">Mi Google Drive</a></li>
+      <li><a href="agrupaciones.html">Agrupaciones</a></li>
+    </ul>
+  </nav>
+
+  <!-- zona del medio donde van las 3 cajas -->
+  <main>
+
+    <!-- caja 1: el texto -->
+    <article class="caja">
+      <div class="contenido">
+        <h2>Caja Izquierda</h2>
+        <p>El Carnaval de Cádiz es una de las fiestas más importantes de España. Nació en el siglo XVI y se caracteriza por las chirigotas, comparsas, coros y cuartetos, que critican con humor la actualidad.</p>
+        <p>Se celebra cada año entre febrero y marzo, y las calles se llenan de gente disfrazada, de música y de coplas. El concurso principal de agrupaciones se hace en el Gran Teatro Falla.</p>
+        <ul>
+          <li>Es Fiesta de Interés Turístico Internacional.</li>
+          <li>Se canta con humor, ironía y mucha crítica.</li>
+          <li>Participa toda la ciudad, no solo las agrupaciones.</li>
+        </ul>
+      </div>
+      <div class="pie-caja">Pie de caja 1</div>
+    </article>
+
+    <!-- caja 2: la foto del teatro -->
+    <article class="caja">
+      <div class="contenido">
+        <h2>Caja Centro</h2>
+        <img src="img/Gran_Teatro_Falla.jpg" alt="Gran Teatro Falla de Cádiz">
+      </div>
+      <div class="pie-caja">Gran Teatro Falla</div>
+    </article>
+
+    <!-- caja 3: la tabla de lunes a viernes -->
+    <article class="caja">
+      <div class="contenido">
+        <h2>Tablas</h2>
+        <table>
+          <thead>
+            <tr><th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Coros</td><td>Comparsas</td><td>Chirigotas</td><td>Cuartetos</td><td>Final</td></tr>
+            <tr><td>20:00</td><td>20:30</td><td>20:30</td><td>21:00</td><td>22:00</td></tr>
+            <!-- cuarta fila: una sola celda que ocupa las 5 columnas -->
+            <tr class="fila-final"><td colspan="5">Pie de tabla combinado</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pie-caja">Pie de caja 3</div>
+    </article>
+
+  </main>
+
+  <!-- pie de abajo con el degradado -->
+  <footer>PIE FIJO CON GRADIENTE LINEAL DE COLOR</footer>
+
+</body>
+</html>

@@ -1,0 +1,175 @@
+/* quito los márgenes que trae el navegador y hago que el borde cuente dentro del tamaño */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* letra y fondo de toda la página: un degradado azul oscuro que se queda quieto */
+body {
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  font-size: 17px;
+  background: linear-gradient(160deg, #141e30, #243b55);
+  background-attachment: fixed;
+  color: #fff;
+}
+
+/* cabecera: se queda arriba aunque baje con el scroll, con una línea dorada abajo */
+header {
+  position: fixed; top: 0; left: 0;
+  width: 100%; height: 60px;
+  background: linear-gradient(90deg, #0b0f19, #1b2a41);
+  border-bottom: 3px solid #f5b700;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  line-height: 57px;   /* así el texto queda en el medio */
+  z-index: 10;         /* para que quede por encima de lo demás */
+}
+
+/* pie: se queda abajo y tiene el degradado de colores */
+footer {
+  position: fixed; bottom: 0; left: 0;
+  width: 100%; height: 50px;
+  background: linear-gradient(90deg, #ff512f, #dd2476, #6a11cb);
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: center;
+  line-height: 50px;
+  z-index: 10;
+}
+
+/* menú de la izquierda, fijo entre la cabecera y el pie */
+nav {
+  position: fixed; top: 60px; bottom: 50px; left: 0;
+  width: 220px;
+  padding: 25px 15px;
+  background: rgba(0, 0, 0, 0.25);   /* fondo oscuro un poco transparente */
+}
+/* el título pequeño de arriba del menú */
+.titulo-menu {
+  color: #f5b700;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+nav ul { list-style: none; }  /* quito los puntitos de la lista */
+nav a {
+  display: block;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  color: #fff;
+  text-decoration: none;            /* quito el subrayado */
+  border-left: 4px solid transparent;
+  border-radius: 6px;
+  transition: all 0.3s;             /* para que el cambio no sea de golpe */
+}
+/* cuando paso el ratón por encima cambia de color y se mueve un poco */
+nav a:hover {
+  background: #f5b700;
+  color: #000;
+  border-left-color: #dd2476;
+  padding-left: 18px;
+}
+
+/* zona central: le dejo margen para que no la tapen la cabecera, el pie y el menú */
+main {
+  margin: 60px 0 50px 220px;
+  padding: 30px;
+  display: flex;         /* pone las 3 cajas una al lado de otra */
+  gap: 30px;             /* espacio entre cajas */
+  align-items: stretch;  /* las 3 cajas tienen la misma altura */
+}
+
+/* cada caja tiene su borde dorado, y dentro el contenido y el pie */
+.caja {
+  flex: 1;                        /* las 3 cajas miden lo mismo */
+  min-height: 70vh;               /* así las cajas son más grandes */
+  border: 2px solid #f5b700;
+  border-radius: 12px;            /* esquinas redondeadas */
+  overflow: hidden;               /* que nada se salga de las esquinas */
+  background: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+/* al pasar el ratón la caja se levanta un poquito */
+.caja:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.6);
+}
+.contenido { flex: 1; padding: 25px; text-align: center; }
+
+/* el pie de cada caja, en dorado */
+.pie-caja {
+  background: #f5b700;
+  color: #1b2a41;
+  font-weight: bold;
+  text-align: center;
+  padding: 12px;
+}
+
+/* títulos de las cajas, con una rayita dorada debajo */
+.contenido h2 {
+  font-size: 28px;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #dd2476;
+}
+
+/* párrafos: más espacio entre líneas y alineados a la izquierda */
+.contenido p { margin-bottom: 15px; line-height: 1.6; text-align: left; }
+
+/* las listas, con sus puntitos y un poco de sangría */
+.contenido ul { text-align: left; margin: 0 0 15px 25px; line-height: 1.6; }
+
+/* un poco de espacio entre los puntos de la lista */
+.contenido li { margin-bottom: 8px; }
+
+/* la imagen ocupa todo el ancho de la caja y no se deforma */
+.caja img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;   /* recorta un poco en vez de estirarla */
+  display: block;
+  margin: 10px auto;   /* la centra */
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* botón de volver al inicio */
+.boton {
+  display: inline-block;
+  padding: 10px 22px;
+  background: linear-gradient(90deg, #dd2476, #6a11cb);
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  border-radius: 25px;
+  transition: transform 0.3s;
+}
+.boton:hover { transform: scale(1.07); }
+
+/* tabla */
+table { width: 100%; border-collapse: collapse; margin: 10px auto; }
+th, td { border: 1px solid rgba(255, 255, 255, 0.5); padding: 12px 6px; text-align: center; font-size: 16px; }
+
+/* la fila de arriba (los días) de color morado */
+th { background: #6a11cb; }
+
+/* las filas de datos un poco más claras de dos en dos */
+tbody tr:nth-child(even) td { background: rgba(255, 255, 255, 0.1); }
+
+/* la primera columna de otro color para que destaque */
+td:first-child, th:first-child { background: #f5b700; color: #000; font-weight: bold; }
+
+/* la fila de abajo la pongo después para que le quite el color de la primera columna */
+tr.fila-final td { background: #ddd; color: #000; font-weight: normal; }
+
+/* para pantallas pequeñas (móvil): las cajas una debajo de otra */
+@media (max-width: 768px) {
+  nav { position: static; width: 100%; margin-top: 60px; }
+  main { margin: 0 0 50px 0; padding: 15px; flex-direction: column; }
+  .caja { min-height: auto; }        /* en el móvil no hace falta que sean tan altas */
+  .caja img { height: 220px; }       /* la imagen un poco más pequeña */
+  .contenido { overflow-x: auto; }   /* si la tabla no cabe, se puede deslizar */
+}
